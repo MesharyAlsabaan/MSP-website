@@ -62,6 +62,22 @@ export default () => ({
       .map((a) => a.trim())
       .filter(Boolean),
   },
+  // Replies sent from the admin inbox (/admin/messages). They go out from the
+  // office mailbox through its own login, so only REPLY_SMTP_USER and
+  // REPLY_SMTP_PASS are required; replies stay off until both are set. Host and
+  // port fall back to SMTP_* and then to Migadu, the msp.sa mail provider. A
+  // copy of each reply is filed in the mailbox's Sent folder over IMAP
+  // (REPLY_IMAP_HOST=off to skip).
+  reply: {
+    host: process.env.REPLY_SMTP_HOST || process.env.SMTP_HOST || 'smtp.migadu.com',
+    port: parseInt(process.env.REPLY_SMTP_PORT || process.env.SMTP_PORT || '465', 10),
+    secure: (process.env.REPLY_SMTP_SECURE || process.env.SMTP_SECURE || 'true') === 'true',
+    user: process.env.REPLY_SMTP_USER ?? '',
+    pass: process.env.REPLY_SMTP_PASS ?? '',
+    from: process.env.REPLY_MAIL_FROM || 'MSP Designs <info@msp.sa>',
+    imapHost: process.env.REPLY_IMAP_HOST || 'imap.migadu.com',
+    imapPort: parseInt(process.env.REPLY_IMAP_PORT || '993', 10),
+  },
   upload: {
     dir: process.env.UPLOAD_DIR ?? 'uploads',
     maxMb: parseInt(process.env.MAX_UPLOAD_MB ?? '5', 10),

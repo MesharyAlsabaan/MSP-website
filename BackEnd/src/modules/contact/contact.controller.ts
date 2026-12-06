@@ -12,11 +12,13 @@ import {
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
 import { PaginationQueryDto } from '../../common/dto/pagination-query.dto';
+import { CurrentUser } from '../../common/decorators/current-user.decorator';
 import { Public } from '../../common/decorators/public.decorator';
 import { Roles } from '../../common/decorators/roles.decorator';
 import { Role } from '../../common/enums/role.enum';
 import { ContactService } from './contact.service';
 import { CreateContactDto } from './dto/create-contact.dto';
+import { ReplyContactDto } from './dto/reply-contact.dto';
 import { SubscribeDto } from './dto/subscribe.dto';
 
 @ApiTags('Contact')
@@ -50,6 +52,27 @@ export class ContactController {
   @Get('subscribers')
   subscribers() {
     return this.contact.listSubscribers();
+  }
+
+  /** Whether replies are configured, and the address they go out from. */
+  @ApiBearerAuth()
+  @Roles(Role.ContentManager)
+  @Get('reply-settings')
+  replySettings() {
+    return this.contact.replySettings();
+  }
+
+  /** Emails a reply to the enquirer from the office mailbox (info@msp.sa). */
+  @ApiBearerAuth()
+  @Roles(Role.ContentManager)
+  @Throttle({ default: { limit: 20, ttl: 60000 } })
+  @Post(':id/reply')
+  reply(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: ReplyContactDto,
+    @CurrentUser('email') sentBy: string,
+  ) {
+    return this.contact.reply(id, dto, sentBy);
   }
 
   @ApiBearerAuth()

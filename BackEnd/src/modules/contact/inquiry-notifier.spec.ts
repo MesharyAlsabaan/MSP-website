@@ -83,7 +83,7 @@ describe('ContactService.submit', () => {
       save: jest.fn(async (m: object) => (order.push('saved'), { ...m, id: 'e2' })),
     };
     const notifier = { notify: jest.fn(async () => (order.push('notified'), false)) };
-    const svc = new ContactService(repo as never, {} as never, notifier as never);
+    const svc = new ContactService(repo as never, {} as never, notifier as never, {} as never, {} as never);
     const saved = await svc.submit({ name: 'A', email: 'a@b.co', message: 'Hello there' });
     expect(saved).toMatchObject({ id: 'e2' });
     expect(order[0]).toBe('saved');
