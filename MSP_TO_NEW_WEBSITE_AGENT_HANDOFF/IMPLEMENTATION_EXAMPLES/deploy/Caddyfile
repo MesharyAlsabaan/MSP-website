@@ -1,0 +1,12 @@
+# Automatic HTTPS for www.example.com (and redirect from the bare domain).
+# Caddy obtains and renews the Let's Encrypt certificate on its own — no manual steps.
+
+www.example.com {
+	encode gzip
+	reverse_proxy frontend:80
+}
+
+# Send anyone who visits https://example.com to the www version.
+example.com {
+	redir https://www.example.com{uri} permanent
+}

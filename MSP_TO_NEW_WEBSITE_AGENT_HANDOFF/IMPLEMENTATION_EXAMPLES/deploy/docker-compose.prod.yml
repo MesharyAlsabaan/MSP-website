@@ -1,0 +1,80 @@
+# Sanitized MSP self-hosting path (VM + Docker). Topology: Internet → Caddy (TLS, apex→www) → frontend nginx
+# (static prerendered site, proxies /api) → backend (NestJS) → Postgres. Caddy sits IN FRONT OF nginx; both are used.
+# Values come from .env (never committed). On a PaaS (MSP production uses Railway) drop Caddy; the platform
+# terminates TLS and routes to the frontend service, and BACKEND_URL points at the backend's private host.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${DB_USERNAME:-app}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME:-app_db}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    # NOTE: no host "ports:" mapping — the database is reachable only by the
+    # backend on the internal Docker network, never from the public internet.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-app} -d ${DB_NAME:-app_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      API_PREFIX: api
+      CORS_ORIGIN: ${CORS_ORIGIN}
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USERNAME: ${DB_USERNAME:-app}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME:-app_db}
+      # NEW SITE: MSP shipped "true" here. Use migrations with synchronize OFF (BACKEND_CMS.md §4.3).
+      DB_SYNCHRONIZE: "false"
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRES_IN: 15m
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET}
+      JWT_REFRESH_EXPIRES_IN: 7d
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@example.com}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD}
+      UPLOAD_DIR: uploads
+      MAX_UPLOAD_MB: 5
+    volumes:
+      - uploads_data:/app/uploads
+    # No host "ports:" mapping — reached only via nginx/caddy on the internal network.
+
+  # Static Angular site served by nginx, which reverse-proxies /api -> backend.
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    # No host "ports:" mapping — Caddy terminates HTTPS and proxies to it.
+
+  # Caddy = public entrypoint. Automatically obtains & renews a free Let's Encrypt
+  # HTTPS certificate for the domain, and forwards traffic to the frontend.
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - frontend
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  db_data:
+  uploads_data:
+  caddy_data:
+  caddy_config:

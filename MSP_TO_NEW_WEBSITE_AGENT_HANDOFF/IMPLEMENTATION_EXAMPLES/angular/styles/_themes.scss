@@ -1,0 +1,49 @@
+// MSP REFERENCE VALUES: these colours are MSP's identity. Replace them with the new company's palette in the
+// same roles, meeting the contrast rules in DESIGN_TOKENS.json (add --accent-text and --focus-ring).
+// Semantic design tokens as CSS custom properties.
+// Switching theme = swapping these values (see ThemeService toggling `.dark`).
+//
+// Palette: warm paper & ink — a Swiss architectural monograph. Cream ground,
+// near-black warm ink, a single warm clay accent used as a red thread.
+// `hairline` is a faint rule color for the editorial grid.
+
+:root {
+  --bg: #f6f4ee; // warm cream paper
+  --surface: #efece3; // slightly deeper paper for raised blocks
+  --ink: #1a1712; // near-black, warm
+  --muted: #837b6e; // muted warm taupe
+  --border: #ddd7ca; // soft warm border
+  --hairline: #c9c2b3; // editorial hairline rule
+  --accent: #b85c38; // warm clay / terracotta
+  --accent-ink: #f6f4ee; // text/icon color on top of accent
+
+  // Scrim: the shade laid over photography (captions, lightbox). Photos are
+  // the same in both themes, so the scrim never inverts — it stays ink-dark
+  // with paper-light text on top. Identical in `.dark` on purpose.
+  --scrim: #1a1712;
+  --on-scrim: #f6f4ee;
+
+  // Band: the inverted full-bleed section (stats). A warm charcoal — softer
+  // than the ink, same brown family — in light; in dark it becomes an inset
+  // panel deeper than the page instead of a bright slab.
+  --band: #2e2620;
+  --on-band: #f6f4ee;
+
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #14110d; // warm near-black
+  --surface: #1d1914; // raised warm charcoal
+  --ink: #f1ece1; // warm bone
+  --muted: #9a9182; // muted warm taupe
+  --border: #2c281f; // low-contrast warm border
+  --hairline: #3d362c; // warm hairline, solid so rules stay visible
+  --accent: #d6794f; // lighter clay for contrast on dark
+  --accent-ink: #14110d;
+
+  --band: #0b0907; // deeper than the page, so it still reads as an inset band
+  --on-band: #f1ece1;
+
+  color-scheme: dark;
+}

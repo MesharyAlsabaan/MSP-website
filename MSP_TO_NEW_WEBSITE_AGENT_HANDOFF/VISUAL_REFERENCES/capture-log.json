@@ -1,0 +1,671 @@
+{
+ "origin": "https://www.msp.sa",
+ "capturedAt": "2026-11-15T17:19:21.337Z",
+ "shots": [
+  {
+   "file": "home_en_light_desktop_viewport.jpg",
+   "page": "/",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "first viewport (reduced motion: reveals visible, showcase auto-advance off)"
+  },
+  {
+   "file": "home_en_light_desktop_full.jpg",
+   "page": "/",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "full page"
+  },
+  {
+   "file": "home_ar_light_desktop_viewport.jpg",
+   "page": "/ar",
+   "lang": "ar",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "first viewport (reduced motion: reveals visible, showcase auto-advance off)"
+  },
+  {
+   "file": "home_ar_light_desktop_full.jpg",
+   "page": "/ar",
+   "lang": "ar",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "full page"
+  },
+  {
+   "file": "home_en_dark_desktop_viewport.jpg",
+   "page": "/",
+   "lang": "en",
+   "theme": "dark",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "first viewport (reduced motion: reveals visible, showcase auto-advance off)"
+  },
+  {
+   "file": "home_en_dark_desktop_full.jpg",
+   "page": "/",
+   "lang": "en",
+   "theme": "dark",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "full page"
+  },
+  {
+   "file": "home_ar_dark_desktop_viewport.jpg",
+   "page": "/ar",
+   "lang": "ar",
+   "theme": "dark",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "first viewport (reduced motion: reveals visible, showcase auto-advance off)"
+  },
+  {
+   "file": "home_ar_dark_desktop_full.jpg",
+   "page": "/ar",
+   "lang": "ar",
+   "theme": "dark",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "full page"
+  },
+  {
+   "file": "home_en_light_mobile_viewport.jpg",
+   "page": "/",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "state": "first viewport (reduced motion: reveals visible, showcase auto-advance off)"
+  },
+  {
+   "file": "home_en_light_mobile_full.jpg",
+   "page": "/",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "state": "full page"
+  },
+  {
+   "file": "home_ar_dark_mobile_viewport.jpg",
+   "page": "/ar",
+   "lang": "ar",
+   "theme": "dark",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "state": "first viewport (reduced motion: reveals visible, showcase auto-advance off)"
+  },
+  {
+   "file": "home_ar_dark_mobile_full.jpg",
+   "page": "/ar",
+   "lang": "ar",
+   "theme": "dark",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "state": "full page"
+  },
+  {
+   "file": "home_en_light_tablet_viewport.jpg",
+   "page": "/",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 834,
+    "height": 1112
+   },
+   "state": "first viewport (reduced motion: reveals visible, showcase auto-advance off)"
+  },
+  {
+   "file": "home_en_light_tablet_full.jpg",
+   "page": "/",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 834,
+    "height": 1112
+   },
+   "state": "full page"
+  },
+  {
+   "file": "showcase_en_light_active-1-of-4.jpg",
+   "page": "/",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "panel 1 hovered/active (flex-grow 6, colour, scale 1.05, caption shown); others collapsed grayscale with vertical labels; auto-advance paused while pointer is inside"
+  },
+  {
+   "file": "showcase_en_light_active-2-of-4.jpg",
+   "page": "/",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "panel 2 hovered/active (flex-grow 6, colour, scale 1.05, caption shown); others collapsed grayscale with vertical labels; auto-advance paused while pointer is inside"
+  },
+  {
+   "file": "showcase_en_light_active-3-of-4.jpg",
+   "page": "/",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "panel 3 hovered/active (flex-grow 6, colour, scale 1.05, caption shown); others collapsed grayscale with vertical labels; auto-advance paused while pointer is inside"
+  },
+  {
+   "file": "showcase_en_light_active-4-of-4.jpg",
+   "page": "/",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "panel 4 hovered/active (flex-grow 6, colour, scale 1.05, caption shown); others collapsed grayscale with vertical labels; auto-advance paused while pointer is inside"
+  },
+  {
+   "file": "showcase_en_light_mid-transition.jpg",
+   "page": "/",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "~280 ms into the 700 ms flex-grow transition from panel 1 to panel 4"
+  },
+  {
+   "file": "showcase_en_light_keyboard-focus-2.jpg",
+   "page": "/",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "panel 2 activated by keyboard focus (Tab)"
+  },
+  {
+   "file": "showcase_ar_light_active-1-of-4.jpg",
+   "page": "/ar",
+   "lang": "ar",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "panel 1 hovered/active (flex-grow 6, colour, scale 1.05, caption shown); others collapsed grayscale with vertical labels; auto-advance paused while pointer is inside"
+  },
+  {
+   "file": "showcase_en_dark_active-1-of-4.jpg",
+   "page": "/",
+   "lang": "en",
+   "theme": "dark",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "panel 1 hovered/active (flex-grow 6, colour, scale 1.05, caption shown); others collapsed grayscale with vertical labels; auto-advance paused while pointer is inside"
+  },
+  {
+   "file": "showcase_en_light_mobile-filmstrip.jpg",
+   "page": "/",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "state": "phone filmstrip (snap-x, 82% cards, next card peeking)"
+  },
+  {
+   "file": "showcase_en_light_mobile-filmstrip-swiped.jpg",
+   "page": "/",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "state": "filmstrip after one swipe"
+  },
+  {
+   "file": "showcase_ar_dark_mobile-filmstrip.jpg",
+   "page": "/ar",
+   "lang": "ar",
+   "theme": "dark",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "state": "phone filmstrip (snap-x, 82% cards, next card peeking)"
+  },
+  {
+   "file": "showcase_ar_dark_mobile-filmstrip-swiped.jpg",
+   "page": "/ar",
+   "lang": "ar",
+   "theme": "dark",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "state": "filmstrip after one swipe"
+  },
+  {
+   "file": "about_en_light_desktop_full.jpg",
+   "page": "/about",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "full page"
+  },
+  {
+   "file": "services_en_light_desktop_full.jpg",
+   "page": "/services",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "full page"
+  },
+  {
+   "file": "projects_en_light_desktop_full.jpg",
+   "page": "/projects",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "full page"
+  },
+  {
+   "file": "team_en_light_desktop_full.jpg",
+   "page": "/team",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "full page"
+  },
+  {
+   "file": "blog_en_light_desktop_full.jpg",
+   "page": "/blog",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "full page"
+  },
+  {
+   "file": "faq_en_light_desktop_full.jpg",
+   "page": "/faq",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "full page"
+  },
+  {
+   "file": "contact_en_light_desktop_full.jpg",
+   "page": "/contact",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "full page"
+  },
+  {
+   "file": "careers_en_light_desktop_full.jpg",
+   "page": "/careers",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "full page"
+  },
+  {
+   "file": "privacy_en_light_desktop_full.jpg",
+   "page": "/privacy",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "full page"
+  },
+  {
+   "file": "404-check-not-a-page_en_light_desktop_full.jpg",
+   "page": "/404-check-not-a-page",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "full page"
+  },
+  {
+   "file": "about_ar_dark_desktop_full.jpg",
+   "page": "/ar/about",
+   "lang": "ar",
+   "theme": "dark",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "full page"
+  },
+  {
+   "file": "services_ar_dark_desktop_full.jpg",
+   "page": "/ar/services",
+   "lang": "ar",
+   "theme": "dark",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "full page"
+  },
+  {
+   "file": "projects_ar_dark_desktop_full.jpg",
+   "page": "/ar/projects",
+   "lang": "ar",
+   "theme": "dark",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "full page"
+  },
+  {
+   "file": "team_ar_dark_desktop_full.jpg",
+   "page": "/ar/team",
+   "lang": "ar",
+   "theme": "dark",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "full page"
+  },
+  {
+   "file": "blog_ar_dark_desktop_full.jpg",
+   "page": "/ar/blog",
+   "lang": "ar",
+   "theme": "dark",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "full page"
+  },
+  {
+   "file": "faq_ar_dark_desktop_full.jpg",
+   "page": "/ar/faq",
+   "lang": "ar",
+   "theme": "dark",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "full page"
+  },
+  {
+   "file": "contact_ar_dark_desktop_full.jpg",
+   "page": "/ar/contact",
+   "lang": "ar",
+   "theme": "dark",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "full page"
+  },
+  {
+   "file": "projects_en_light_desktop_filter-active.jpg",
+   "page": "/projects",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "design-field filter chip selected (ink pill), counter updated"
+  },
+  {
+   "note": "first project slug used",
+   "href": "/projects/private-residential-villa-wood-accents",
+   "sector": "/projects/sector/residential"
+  },
+  {
+   "file": "project-detail_en_light_desktop_viewport.jpg",
+   "page": "/projects/private-residential-villa-wood-accents",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "first viewport"
+  },
+  {
+   "file": "project-detail_en_light_desktop_full.jpg",
+   "page": "/projects/private-residential-villa-wood-accents",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "full page"
+  },
+  {
+   "file": "lightbox_en_light_desktop_open.jpg",
+   "page": "/projects/private-residential-villa-wood-accents",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "gallery lightbox open (scrim 95%, counter, close, prev/next)"
+  },
+  {
+   "file": "lightbox_en_light_desktop_next.jpg",
+   "page": "/projects/private-residential-villa-wood-accents",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "lightbox after ArrowRight"
+  },
+  {
+   "file": "sector_en_light_desktop_full.jpg",
+   "page": "/projects/sector/residential",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "full page"
+  },
+  {
+   "file": "service-detail_en_light_desktop_full.jpg",
+   "page": "/services/architectural-design",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "full page"
+  },
+  {
+   "file": "home_en_light_desktop_services-row-hover.jpg",
+   "page": "/",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "first service row hovered (accent wash, inline-start padding, arrow nudge)"
+  },
+  {
+   "file": "project-detail_ar_dark_desktop_full.jpg",
+   "page": "/ar/projects/private-residential-villa-wood-accents",
+   "lang": "ar",
+   "theme": "dark",
+   "viewport": {
+    "width": 1440,
+    "height": 900
+   },
+   "state": "full page"
+  },
+  {
+   "file": "menu_en_light_mobile_open.jpg",
+   "page": "/",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "state": "mobile navigation open"
+  },
+  {
+   "file": "projects_en_light_mobile_full.jpg",
+   "page": "/projects",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "state": "full page"
+  },
+  {
+   "file": "contact_en_light_mobile_full.jpg",
+   "page": "/contact",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "state": "full page"
+  },
+  {
+   "file": "project-detail_en_light_mobile_full.jpg",
+   "page": "/projects/private-residential-villa-wood-accents",
+   "lang": "en",
+   "theme": "light",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "state": "full page"
+  },
+  {
+   "file": "menu_ar_light_mobile_open.jpg",
+   "page": "/ar/",
+   "lang": "ar",
+   "theme": "light",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "state": "mobile navigation open"
+  },
+  {
+   "file": "projects_ar_light_mobile_full.jpg",
+   "page": "/ar/projects",
+   "lang": "ar",
+   "theme": "light",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "state": "full page"
+  },
+  {
+   "file": "contact_ar_light_mobile_full.jpg",
+   "page": "/ar/contact",
+   "lang": "ar",
+   "theme": "light",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "state": "full page"
+  },
+  {
+   "file": "project-detail_ar_light_mobile_full.jpg",
+   "page": "/ar/projects/private-residential-villa-wood-accents",
+   "lang": "ar",
+   "theme": "light",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "state": "full page"
+  }
+ ]
+}

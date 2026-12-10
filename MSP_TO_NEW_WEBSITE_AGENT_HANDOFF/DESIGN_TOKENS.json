@@ -1,0 +1,451 @@
+{
+  "$schema_note": "Design tokens extracted verbatim from the live MSP site (source commit f742af7: FrontEnd/src/styles/themes/_themes.scss, FrontEnd/src/tailwind.css, FrontEnd/src/styles.scss and component templates). 'msp_reference' values are MSP's identity and MUST be replaced by the new company's palette/fonts. The STRUCTURE (token roles, scale steps, motion values, spacing rhythm) is the transferable system. Contrast ratios were computed with the WCAG 2.x relative-luminance formula.",
+  "meta": {
+    "source": "MSP production commit f742af7",
+    "extracted": "2026-11-15",
+    "units": "rem assumes 16px root; px values are literal Tailwind 4 utilities",
+    "css_framework": "Tailwind CSS 4.3 (CSS-first @theme), class-based dark mode via .dark on <html>"
+  },
+  "color": {
+    "roles": {
+      "bg": "Page ground. Every section that is not 'surface', 'band' or 'accent' sits on it.",
+      "surface": "Slightly deeper ground for alternating sections, footer, raised blocks, hover fill of round toggles.",
+      "ink": "Primary text, primary button fill, active filter chip fill, logo in light mode.",
+      "muted": "Secondary text: intros, body paragraphs in two-column layouts, meta labels, inactive nav.",
+      "border": "Low-contrast UI borders (round theme/lang toggles).",
+      "hairline": "Editorial rules: section dividers, list row borders, grid gutters (gap-px on a hairline background), skeleton fill at 40-60% opacity.",
+      "accent": "The single 'red thread' as FILL or LARGE type: CTA band background, italic third headline line (display size), stat suffix, arrows, rules, selection background, map pins.",
+      "accent-ink": "Text/icons placed ON the accent (CTA band, selection).",
+      "scrim": "Shade laid over photography (showcase gradient, lightbox). NEVER inverts with theme because photos do not change.",
+      "on-scrim": "Text on scrim. Never inverts.",
+      "band": "Inverted full-bleed section (stats). Warm charcoal in light; in dark it is DEEPER than the page so it still reads as an inset band, not a bright slab.",
+      "on-band": "Text on band.",
+      "accent-text": "NEW-SITE ROLE (not in MSP): the accent used as SMALL text (< 24px regular / < 18.66px bold): eyebrow indices (01), mono labels, form errors, inline links, active mobile-nav item. Must reach 4.5:1 on bg and surface. In themes where the accent already passes (MSP dark: 6.01:1) it equals accent.",
+      "focus-ring": "NEW-SITE ROLE: focus-visible outline colour (2px, offset 2px). Must reach 3:1 against bg and surface. Default = accent if it passes 3:1, else accent-text.",
+      "band-border": "Dark theme only: the stats band gets a 1px hairline top/bottom border (MSP: dark:border-y dark:border-hairline) so the inset band separates from the page."
+    },
+    "msp_reference": {
+      "light": {
+        "bg": "#f6f4ee",
+        "surface": "#efece3",
+        "ink": "#1a1712",
+        "muted": "#837b6e",
+        "border": "#ddd7ca",
+        "hairline": "#c9c2b3",
+        "accent": "#b85c38",
+        "accent-ink": "#f6f4ee",
+        "scrim": "#1a1712",
+        "on-scrim": "#f6f4ee",
+        "band": "#2e2620",
+        "on-band": "#f6f4ee",
+        "color-scheme": "light",
+        "theme-color-meta": "#f6f4ee"
+      },
+      "dark": {
+        "bg": "#14110d",
+        "surface": "#1d1914",
+        "ink": "#f1ece1",
+        "muted": "#9a9182",
+        "border": "#2c281f",
+        "hairline": "#3d362c",
+        "accent": "#d6794f",
+        "accent-ink": "#14110d",
+        "scrim": "#1a1712",
+        "on-scrim": "#f6f4ee",
+        "band": "#0b0907",
+        "on-band": "#f1ece1",
+        "color-scheme": "dark",
+        "theme-color-meta": "#14110d"
+      },
+      "description": "Warm paper and ink: a Swiss architectural monograph. Cream ground, near-black warm ink, one warm clay accent."
+    },
+    "measured_contrast_msp_reference": {
+      "light": {
+        "ink/bg": 16.25,
+        "ink/surface": 15.13,
+        "muted/bg": 3.8,
+        "muted/surface": 3.54,
+        "accent/bg": 4.13,
+        "accent/surface": 3.84,
+        "accent-ink/accent": 4.13,
+        "on-band/band": 13.5,
+        "accent/band": 3.27,
+        "hairline/bg": 1.61
+      },
+      "dark": {
+        "ink/bg": 15.98,
+        "ink/surface": 14.84,
+        "muted/bg": 6.05,
+        "muted/surface": 5.62,
+        "accent/bg": 6.01,
+        "accent/surface": 5.58,
+        "accent-ink/accent": 6.01,
+        "on-band/band": 16.87,
+        "accent/band": 6.35,
+        "hairline/bg": 1.58
+      },
+      "verdict": "KNOWN GAP IN MSP: in the LIGHT theme, muted (3.80) and accent (4.13) fail WCAG AA 4.5:1 for the 12px mono labels and body text they are used on. Dark theme passes. Do NOT reproduce this gap."
+    },
+    "aa_corrected_example_for_a_warm_palette": {
+      "note": "Illustration of the fix the MSP critique proposed (not deployed on MSP). The new company must derive its own palette, then meet these same ratios.",
+      "light.muted": {
+        "value": "#6b6458",
+        "on_bg": 5.32,
+        "on_surface": 4.95
+      },
+      "light.accent-text": {
+        "value": "#9e4a2a",
+        "on_bg": 5.51,
+        "on_surface": 5.13,
+        "usage": "Implement as the --accent-text role. Small accent-coloured text uses it; fills and large display type keep --accent."
+      }
+    },
+    "contrast_rules_for_new_palette": [
+      "ink/bg and ink/surface >= 7:1 (MSP: ~16:1).",
+      "muted/bg and muted/surface >= 4.5:1 in BOTH themes.",
+      "Any accent used as small text (<24px regular / <18.66px bold) >= 4.5:1 on bg and surface; otherwise split into accent (fills, large type) and accent-text (small labels).",
+      "accent-ink/accent >= 4.5:1 (the CTA band body copy sits on it).",
+      "on-scrim over the scrim gradient at 85% >= 4.5:1 for captions.",
+      "hairline is decorative (1.5-1.7:1 is intended); never use it for text or the only indicator of state.",
+      "Focus ring (accent, 2px, offset 2px on bg) >= 3:1 against bg."
+    ],
+    "opacity_usages": {
+      "header_bg": "bg/80 + backdrop-blur-md (12px)",
+      "sticky_filter_bg": "bg/90 + backdrop-blur-md",
+      "consent_banner_bg": "bg/95 + backdrop-blur-md",
+      "mobile_menu_bg": "bg (opaque) + shadow-lg",
+      "showcase_gradient": "linear-gradient(to top, scrim/85, scrim/15, transparent)",
+      "lightbox_bg": "scrim/95 + backdrop-blur-sm (4px)",
+      "gallery_hover_tint": "scrim/0 -> scrim/15",
+      "service_row_hover_wash": "accent/[0.06]",
+      "skeleton_fill": "hairline/40 .. hairline/60, animate-pulse",
+      "outline_button_border": "ink/30",
+      "band_rules": "on-band/15",
+      "band_labels": "on-band/50 (eyebrow), on-band/60 (stat labels)",
+      "cta_band_kicker": "accent-ink/70; note text accent-ink/80; underline accent-ink/40 -> 100% on hover",
+      "showcase_collapsed_label": "on-scrim/90",
+      "showcase_caption_meta": "on-scrim/70",
+      "disabled_chip_text": "muted/40, border hairline/60"
+    },
+    "paper_grain_overlay": {
+      "element": "body::before, position fixed, inset 0, z-index 1, pointer-events none",
+      "texture": "inline SVG 180x180, feTurbulence type=fractalNoise baseFrequency=0.85 numOctaves=3 stitchTiles=stitch",
+      "light": {
+        "opacity": 0.035,
+        "mix-blend-mode": "multiply"
+      },
+      "dark": {
+        "opacity": 0.05,
+        "mix-blend-mode": "screen"
+      }
+    },
+    "selection": {
+      "background": "accent",
+      "color": "accent-ink"
+    },
+    "component_token_usage": {
+      "note": "Which token each element uses on the new site. 'accent' = fills/large type; 'accent-text' = small text.",
+      "accent": [
+        "CTA band background",
+        "hero line-3 italic (display size)",
+        "showcase/collapsed-label numbers on photos (on scrim, check contrast)",
+        "stat suffix (+)",
+        "arrows (decorative, aria-hidden)",
+        "map pins",
+        "selection background",
+        "filter chip active fill uses ink, not accent"
+      ],
+      "accent-text": [
+        "eyebrow (NN) indices and accent labels",
+        "dt labels in fact grids and spec lists",
+        "footer column headings",
+        "form error text",
+        "inline text links (privacy policy link)",
+        "active item in mobile menu",
+        "contact detail labels",
+        "'Overview' label on project pages"
+      ],
+      "focus-ring": [
+        "buttons",
+        "links",
+        "toggles",
+        "showcase panels (inset ring)",
+        "chips",
+        "form fields (thicker bottom border or ring)"
+      ],
+      "muted": [
+        "lead paragraphs",
+        "secondary body",
+        "meta lines",
+        "inactive nav",
+        "captions on page ground"
+      ],
+      "ink": [
+        "headings",
+        "body on article/case-study pages",
+        "primary button fill",
+        "active chip fill",
+        "nav active"
+      ]
+    }
+  },
+  "typography": {
+    "families": {
+      "sans_and_display": {
+        "msp_reference": "Hanken Grotesk",
+        "stack": "\"Hanken Grotesk\", ui-sans-serif, system-ui, -apple-system, sans-serif",
+        "weights_loaded": [
+          400,
+          500,
+          600,
+          700
+        ],
+        "italics_loaded": [
+          400,
+          500
+        ],
+        "source": "Google Fonts (OFL)",
+        "role": "Headlines and body. Display = same family as body; hierarchy comes from size, weight 500 and negative tracking, not a second display face."
+      },
+      "mono": {
+        "msp_reference": "IBM Plex Mono",
+        "stack": "\"IBM Plex Mono\", ui-monospace, \"SFMono-Regular\", monospace",
+        "weights_loaded": [
+          400,
+          500
+        ],
+        "source": "Google Fonts (OFL)",
+        "role": "The 'technical annotation' voice: eyebrows, index numbers, meta lines, buttons, nav, chips, captions, counters, form labels."
+      },
+      "arabic": {
+        "msp_reference_primary": "Frutiger LT Arabic 45 Light (COMMERCIALLY LICENSED, self-hosted woff2/ttf, single 300 master). NOT included in this package. Do not copy MSP's font files.",
+        "fallback_open": "IBM Plex Sans Arabic 400/500/600/700 (Google Fonts, OFL)",
+        "stack": "\"<Licensed Arabic face>\", \"IBM Plex Sans Arabic\", \"<Latin sans>\", ui-sans-serif, system-ui, sans-serif",
+        "rules": [
+          "Applied to body, h1-h6, .font-display, .font-sans AND .font-mono under html[lang=ar] (Arabic uses one family everywhere; it also renders Latin digits).",
+          "font-synthesis: none when the Arabic face has a single weight (never fake bold).",
+          "Never uppercase, never letter-spacing (both break Arabic shaping): [class*=uppercase]{text-transform:none} and [class*=tracking-]{letter-spacing:0 !important}.",
+          "No italics in Arabic: .italic{font-style:normal}.",
+          "Arabic titles are scaled ~+9% because the Arabic face is optically smaller at the same px (see scale.ar)."
+        ]
+      },
+      "loading": "Google Fonts css2 with display=swap and preconnect to fonts.googleapis.com + fonts.gstatic.com (crossorigin). Self-hosted Arabic @font-face with font-display: swap, font-weight range declared 300 700."
+    },
+    "scale": {
+      "t-display": {
+        "usage": "Page hero H1s and the CTA band heading. One per page.",
+        "en": {
+          "base": "2.75rem/1.06",
+          "sm_640": "3rem",
+          "lg_1024": "4.25rem"
+        },
+        "ar": {
+          "base": "3rem",
+          "sm_640": "3.25rem",
+          "lg_1024": "4.6rem"
+        },
+        "weight": 500,
+        "tracking": "-0.035em"
+      },
+      "t-section": {
+        "usage": "Section H2s (via SectionHeading), related/next-project headings.",
+        "en": {
+          "base": "2.25rem/1.05",
+          "sm_640": "3rem"
+        },
+        "ar": {
+          "base": "2.45rem",
+          "sm_640": "3.25rem"
+        },
+        "weight": 500,
+        "tracking": "-0.03em"
+      },
+      "statement": {
+        "usage": "Large editorial paragraph (About statement, philosophy, CEO quote).",
+        "classes": "text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.18] (1.2 on inner pages) tracking-[-0.02em] font-medium",
+        "values": "1.875rem -> 2.25rem -> 2.75rem"
+      },
+      "testimonial_quote": "text-3xl sm:text-4xl lg:text-5xl leading-[1.25] tracking-[-0.02em] font-medium (1.875 -> 2.25 -> 3rem)",
+      "stat_numeral": "text-6xl sm:text-7xl leading-none tracking-[-0.02em] font-medium (3.75 -> 4.5rem); About page uses text-5xl sm:text-6xl",
+      "list_row_title": "text-3xl sm:text-4xl leading-tight tracking-[-0.02em] font-medium (services rows)",
+      "card_title_large": "text-2xl sm:text-3xl tracking-[-0.02em] font-medium (featured project, blog row)",
+      "card_title": "text-xl sm:text-2xl font-medium (project grid), text-xl (team, blog card)",
+      "showcase_caption_title": "text-2xl lg:text-3xl font-medium on-scrim",
+      "mobile_menu_item": "font-display text-2xl",
+      "lead": "text-lg (1.125rem) leading-relaxed (1.625) muted, max-w-xl (36rem) or max-w-2xl",
+      "body": "1rem leading-relaxed muted (two-column side text); article/case-study body text-lg leading-relaxed ink/90",
+      "small": "text-sm (0.875rem) leading-relaxed (footer, card descriptions)",
+      "mono_label": {
+        "size": "text-xs (0.75rem) — 0.65rem for header brand caption and map pins, 0.6-0.7rem for coordinates/sub-chips",
+        "transform": "uppercase (EN only)",
+        "tracking": {
+          "0.08em": "hero meta column on phones",
+          "0.1em": "chips, scope tags, toggles",
+          "0.12em": "buttons, nav links, card meta lines, form labels, 'view all' links",
+          "0.13-0.15em": "captions, dt labels, showcase meta, footer meta",
+          "0.18em": "section eyebrows, hero meta row, header brand caption, footer column headings",
+          "0.2em": "partners heading, CTA kicker"
+        }
+      },
+      "base_heading_tracking": "-0.025em on all h1-h6 (global)"
+    },
+    "headline_pattern": {
+      "hero_h1": "Three lines, each its own block span: line 1 and 2 ink, line 3 italic, font-weight 400, accent colour. EN example structure: 'Architecture / beyond / buildings.' — replace with the new company's own three-beat line.",
+      "emphasis": "Section headings may end with an italic accent-coloured phrase (headingPre + <span class='italic text-accent'>headingEm</span>). Arabic renders it upright."
+    }
+  },
+  "layout": {
+    "breakpoints_px": {
+      "sm": 640,
+      "md": 768,
+      "lg": 1024,
+      "xl": 1280,
+      "note": "Tailwind defaults; md is used only for the header nav switch."
+    },
+    "container": {
+      "max_width": "1200px",
+      "gutter": {
+        "base": "20px (px-5)",
+        "sm": "32px (px-8)"
+      },
+      "component": "app-container"
+    },
+    "grid": {
+      "columns": 12,
+      "column_gap": "gap-8 (32px) on lg",
+      "standard_splits": {
+        "headline_8_meta_3": "lg:col-span-8 + lg:col-span-3 lg:col-start-10 (hero)",
+        "statement_7_text_4": "lg:col-span-7 + lg:col-span-4 lg:col-start-9 (about, philosophy)",
+        "sticky_4_list_7": "lg:col-span-4 (sticky top-28) + lg:col-span-7 lg:col-start-6 (why-us)",
+        "copy_5_form_6": "lg:col-span-5 + lg:col-span-6 lg:col-start-7 (contact)",
+        "cta_9_3": "lg:col-span-9 heading + lg:col-span-3 action",
+        "list_row_12": "no 1 col | title 5 col | description 4 col start 7 | arrow 1 col (services rows)"
+      },
+      "rule": "Asymmetric splits with an EMPTY column between blocks (start-9, start-10, start-7). Never 6/6 for text."
+    },
+    "section_rhythm": {
+      "section_default": "py-20 sm:py-28 (80px -> 112px)",
+      "cta_band": "py-24 sm:py-32 (96px -> 128px)",
+      "page_header": "pt-16 pb-12|14 sm:pt-20, border-b hairline",
+      "project_header": "pt-12 pb-10 sm:pt-16",
+      "partners_strip": "py-12 with border-y hairline",
+      "heading_to_content": "mt-12 .. mt-16 (48-64px)",
+      "eyebrow_to_title": "mt-6 (24px)",
+      "title_to_intro": "mt-6",
+      "tone_alternation": "bg, surface, bg, band, surface, bg, surface, bg(strip), bg, accent, bg — adjacent sections never share a tone unless separated by a hairline."
+    },
+    "header": {
+      "height": "80px (h-20)",
+      "position": "sticky top-0 z-50",
+      "logo": "48x48",
+      "nav_gap": "gap-9 (36px)",
+      "toggle_size": "36px round (h-9 w-9)",
+      "menu_button": "40px square (h-10 w-10)"
+    },
+    "sticky_offsets": {
+      "projects_filter": "top-20 (80px) z-30",
+      "why_us_left_column": "lg:top-28 (112px)"
+    },
+    "z_index": {
+      "grain": 1,
+      "sticky_filter": 30,
+      "header": 50,
+      "consent": 60,
+      "lightbox": 100
+    },
+    "radius": {
+      "default": "0 — sharp corners everywhere (buttons, cards, images, inputs)",
+      "pill": "rounded-full only for filter chips, theme/lang toggles, map pins"
+    },
+    "borders": "1px hairline. Grids of cards use the 'gap-px on bg-hairline' technique: container border + bg-hairline + gap-px, children bg-bg, producing 1px internal rules.",
+    "shadows": "None, except shadow-lg on the open mobile menu.",
+    "aspect_ratios": {
+      "project_card": "4/3",
+      "featured_card": "4/3",
+      "team_portrait": "4/5",
+      "project_cover": "16/9",
+      "gallery_first": "16/9 (spans 2 cols)",
+      "gallery_rest": "4/3",
+      "blog_card": "16/10",
+      "blog_gallery": "3/2",
+      "contact_map_board": "16/10",
+      "mobile_showcase_card": "4/3",
+      "service_row_image": "4/3"
+    }
+  },
+  "motion": {
+    "easing": {
+      "editorial": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "editorial_note": "Expo-out style: fast start, long gentle settle. Used for reveals, showcase flex-grow, image scale.",
+      "ui": "Tailwind 4 default for transition-* utilities without an explicit ease: cubic-bezier(0.4, 0, 0.2, 1), 150ms. Body theme cross-fade uses plain 'ease' 0.4s.",
+      "marquee": "linear",
+      "count_up": "easeOutExpo: p === 1 ? 1 : 1 - 2^(-10p)"
+    },
+    "durations_ms": {
+      "theme_crossfade": 400,
+      "hover_colour": 150,
+      "button": 300,
+      "arrow_nudge": 300,
+      "showcase_label_fade": 300,
+      "showcase_caption": 500,
+      "list_row_padding_and_wash": 500,
+      "showcase_flex_grow": 700,
+      "showcase_image_grayscale_scale": 700,
+      "gallery_and_team_image": 700,
+      "card_image_scale": 900,
+      "reveal_rise": 900,
+      "reveal_line": 1000,
+      "service_image_scale": 1200,
+      "count_up": 1600,
+      "showcase_auto_advance_interval": 4000,
+      "marquee_cycle": "38000 default; component sets row.length * 3000"
+    },
+    "distances": {
+      "reveal_rise_y": "28px",
+      "reveal_settle_y": "24px",
+      "showcase_caption_y": "12px (translate-y-3)",
+      "arrow_nudge_x": "4px (translate-x-1) / 6px (1.5) / 8px (2) on next-project",
+      "list_row_indent": "12px (ps-3)"
+    },
+    "scales": {
+      "showcase_active_image": 1.05,
+      "card_hover": 1.05,
+      "team_hover": 1.04,
+      "service_image_hover": 1.04,
+      "gallery_hover": 1.03,
+      "map_pin_hover": 1.25
+    },
+    "stagger_ms": {
+      "hero_lines": [
+        0,
+        100,
+        200
+      ],
+      "hero_intro": 380,
+      "hero_actions": 480,
+      "heading_intro": 120,
+      "second_paragraph": 100,
+      "grid_items": "index * 70 | 80 | 90",
+      "team": "index * 70"
+    },
+    "reveal_trigger": "element rect.top < 0.9 * viewport height and rect.bottom > 0 (rAF-throttled scroll/resize listener)",
+    "reduced_motion": "All animation/transition durations 0.01ms, reveal classes forced visible, showcase auto-advance off, parallax off, count-up renders final value, smooth scroll off."
+  },
+  "components_quick_values": {
+    "button": {
+      "base": "inline-flex items-center justify-center gap-2.5 px-6 py-3.5 font-mono text-xs font-medium uppercase tracking-[0.12em] transition-all duration-300; focus-visible: ring-2 ring-accent ring-offset-2 ring-offset-bg; disabled: opacity-50 pointer-events-none",
+      "primary": "bg-ink text-bg -> hover bg-accent text-accent-ink",
+      "outline": "border border-ink/30 text-ink -> hover bg-ink text-bg",
+      "ghost": "px-0 py-1 text-ink -> hover text-accent"
+    },
+    "text_link_with_arrow": "font-mono text-xs uppercase tracking-[0.12em] text-ink; arrow span .dir-flip text-accent, translate-x-1 on group-hover (rtl: -translate-x-1), 300ms",
+    "eyebrow": "flex items-center gap-5 font-mono text-xs uppercase tracking-[0.18em] text-muted; (NN) in accent; trailing h-px flex-1 bg-hairline rule when left-aligned",
+    "chip_primary": "rounded-full border px-4 py-2 text-sm font-medium tracking-[0.02em] sm:px-5 sm:text-base; active border-ink bg-ink text-bg; idle border-hairline text-ink hover:border-ink hover:bg-ink/5; disabled cursor-not-allowed border-hairline/60 text-muted/40",
+    "chip_secondary": "rounded-full border px-3 py-1.5 font-mono text-[0.7rem] uppercase tracking-[0.1em] sm:text-xs; idle text-muted",
+    "scope_tag": "border border-hairline px-3 py-1.5 font-mono text-xs uppercase tracking-[0.1em] text-ink; link variant hover:border-ink hover:text-accent",
+    "form_field": "w-full border-0 border-b border-hairline bg-transparent px-0 py-3 text-lg text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none",
+    "form_label": "mb-3 block font-mono text-xs uppercase tracking-[0.12em] text-muted",
+    "form_error": "mt-2 font-mono text-xs uppercase tracking-[0.1em] text-accent",
+    "round_toggle": "inline-flex h-9 w-9 (lang: min-w-9 px-3) items-center justify-center rounded-full border border-border text-ink hover:bg-surface focus-visible:ring-2 ring-accent"
+  }
+}

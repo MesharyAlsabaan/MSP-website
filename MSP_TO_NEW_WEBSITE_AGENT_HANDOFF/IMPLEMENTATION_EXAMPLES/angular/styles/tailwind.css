@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+/* Class-based dark mode: toggled by adding `.dark` on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Map Tailwind's theme tokens onto runtime CSS custom properties.
+ * The actual values live in styles/themes/_themes.scss (:root / .dark) so switching
+ * theme is a token swap, not duplicated utilities.
+ * Generates utilities like: bg-bg, bg-surface, text-ink, text-muted,
+ * border-border, bg-accent, text-accent, text-accent-ink, font-display.
+ */
+@theme {
+  --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-hairline: var(--hairline);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-scrim: var(--scrim);
+  --color-on-scrim: var(--on-scrim);
+  --color-band: var(--band);
+  --color-on-band: var(--on-band);
+}

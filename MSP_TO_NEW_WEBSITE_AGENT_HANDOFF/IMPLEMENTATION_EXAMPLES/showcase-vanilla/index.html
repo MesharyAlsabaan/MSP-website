@@ -1,0 +1,192 @@
+<!doctype html>
+<!--
+  Framework-neutral reference build of the MSP "Project Showcase" (expanding vertical strips).
+  Open this file directly in a browser. No build step, no network needed.
+  Values match PROJECT_SHOWCASE.md: flex-grow 6:1, 700ms cubic-bezier(0.16,1,0.3,1), grayscale inactive,
+  scale 1.05 active, vertical mono labels, 4s auto-advance, phone filmstrip below 640px.
+  ADDITIONS beyond MSP production (required on the new site): pause/play control, pause on focus-within
+  and when the tab is hidden, visible focus ring, list semantics, faster outgoing-caption fade.
+  Images are generated placeholders. Replace them with the new company's real photography.
+-->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Showcase Reference</title>
+<style>
+  :root {
+    --bg:#f6f4ee; --surface:#efece3; --ink:#1a1712; --muted:#6b6458; --hairline:#c9c2b3;
+    --accent:#b85c38; --accent-text:#9e4a2a; --scrim:#1a1712; --on-scrim:#f6f4ee;
+    --ease:cubic-bezier(0.16,1,0.3,1);
+    --sans:"Hanken Grotesk",ui-sans-serif,system-ui,sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,monospace;
+    color-scheme:light;
+  }
+  .dark { --bg:#14110d; --surface:#1d1914; --ink:#f1ece1; --muted:#9a9182; --hairline:#3d362c; --accent:#d6794f; --accent-text:#d6794f; color-scheme:dark; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--sans); -webkit-font-smoothing:antialiased; transition:background-color .4s ease,color .4s ease; }
+  .wrap { max-width:1200px; margin:0 auto; padding:0 20px 64px; }
+  @media (min-width:640px){ .wrap { padding:0 32px 64px; } }
+  .meta { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:40px 0 24px;
+          font:400 12px/1.4 var(--mono); text-transform:uppercase; letter-spacing:.18em; color:var(--muted); }
+  .meta b { color:var(--accent-text); /* small text on the ground: AA-safe accent */ font-weight:400; }
+  .meta button { font:inherit; letter-spacing:inherit; text-transform:inherit; color:var(--ink); background:none;
+                 border:1px solid var(--hairline); padding:8px 12px; cursor:pointer; }
+  .meta button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  /* Arabic: one Arabic family for every voice; never uppercase or letter-spacing (both break shaping). */
+  html[lang=ar] body, html[lang=ar] :is(.meta, .label span, .cap-meta, .cap h3, .cap-link, .strip h3, .strip p) {
+    font-family:"IBM Plex Sans Arabic", var(--sans); text-transform:none; letter-spacing:0;
+  }
+
+  /* ── Desktop: expanding panels ── */
+  .panels { display:none; gap:6px; height:460px; list-style:none; margin:0; padding:0; }
+  @media (min-width:640px){ .panels { display:flex; } }
+  @media (min-width:1024px){ .panels { height:540px; } }
+  .panels li { display:flex; flex:1 1 0; min-width:56px; transition:flex-grow 700ms var(--ease); }
+  .panels li.active { flex-grow:6; }
+  .panel { position:relative; display:block; width:100%; overflow:hidden; color:var(--on-scrim); text-decoration:none; }
+  .panel:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+  .panel img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+               filter:grayscale(1); transform:scale(1); transition:filter 700ms var(--ease),transform 700ms var(--ease); }
+  li.active .panel img { filter:none; transform:scale(1.05); }
+  .panel::after { content:""; position:absolute; inset:0;
+                  background:linear-gradient(to top, rgb(26 23 18 / .85), rgb(26 23 18 / .15), transparent); }
+  .label { position:absolute; inset:0; z-index:1; display:flex; align-items:center; justify-content:center;
+           transition:opacity 300ms; }
+  .label span { white-space:nowrap; font:400 12px var(--mono); text-transform:uppercase; letter-spacing:.15em;
+                color:rgb(246 244 238 / .9); writing-mode:vertical-rl; transform:rotate(180deg); }
+  .label em, .cap-meta em { font-style:normal; color:var(--accent); }
+  li.active .label { opacity:0; }
+  .cap { position:absolute; inset-inline:0; bottom:0; z-index:1; padding:24px;
+         opacity:0; transform:translateY(12px); transition:opacity 150ms, transform 500ms var(--ease); }
+  li.active .cap { opacity:1; transform:none; transition:opacity 500ms 200ms, transform 500ms 200ms var(--ease); }
+  @media (min-width:1024px){ .cap { padding:32px; min-width:28rem; } } /* active panel ≥ ~600px here; below, rely on the quick fade-out */
+  .cap-meta { margin:0; font:400 12px var(--mono); text-transform:uppercase; letter-spacing:.15em; color:rgb(246 244 238 / .7); }
+  .cap h3 { margin:8px 0 0; font:500 24px/1.2 var(--sans); letter-spacing:-.025em; }
+  @media (min-width:1024px){ .cap h3 { font-size:30px; } }
+  .cap-link { display:inline-flex; gap:8px; margin-top:12px; font:400 12px var(--mono); text-transform:uppercase; letter-spacing:.12em; }
+  .cap-link i { font-style:normal; color:var(--accent); transition:transform 300ms; display:inline-block; }
+  .panel:hover .cap-link i { transform:translateX(4px); }
+  [dir=rtl] .cap-link i { transform:scaleX(-1); }
+  [dir=rtl] .panel:hover .cap-link i { transform:scaleX(-1) translateX(4px); }
+
+  /* ── Phone: filmstrip ── */
+  .strip { display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; scrollbar-width:none; list-style:none; margin:0; padding-inline:0; }
+  .strip::-webkit-scrollbar { display:none; }
+  @media (min-width:640px){ .strip, .strip-count { display:none; } }
+  .strip li { flex:0 0 82%; scroll-snap-align:start; }
+  .strip a { color:var(--ink); text-decoration:none; }
+  .strip .ph { aspect-ratio:4/3; overflow:hidden; }
+  .strip img { width:100%; height:100%; object-fit:cover; display:block; }
+  .strip h3 { margin:12px 0 0; font:500 20px/1.25 var(--sans); }
+  .strip p { margin:4px 0 0; font:400 12px var(--mono); text-transform:uppercase; letter-spacing:.12em; color:var(--muted); }
+  .strip-count { margin-top:12px; font:400 12px var(--mono); letter-spacing:.15em; color:var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,*::before,*::after { transition-duration:.01ms !important; animation-duration:.01ms !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="meta">
+    <span><b>BRAND</b> / Showcase reference</span>
+    <span>
+      <button type="button" id="dir">عربي / RTL</button>
+      <button type="button" id="theme">Dark</button>
+      <button type="button" id="pause" aria-pressed="false">❚❚ Pause</button>
+    </span>
+  </div>
+
+  <ul class="panels" id="panels" aria-label="Featured projects"></ul>
+  <ul class="strip" id="strip" aria-label="Featured projects"></ul>
+  <p class="strip-count" id="stripCount" aria-hidden="true">01 / 04</p>
+</div>
+
+<script>
+  // ---- Data: replace with CMS projects (featured first, max 4) ----
+  const projects = [
+    { slug:'project-one',   no:'01', title:{en:'Project One',   ar:'المشروع الأول'},  cat:{en:'Hospitality', ar:'ضيافة'}, place:{en:'City, Country', ar:'المدينة، الدولة'}, hue:24 },
+    { slug:'project-two',   no:'02', title:{en:'Project Two',   ar:'المشروع الثاني'}, cat:{en:'Residential', ar:'سكني'},  place:{en:'City, Country', ar:'المدينة، الدولة'}, hue:200 },
+    { slug:'project-three', no:'03', title:{en:'Project Three', ar:'المشروع الثالث'}, cat:{en:'Commercial',  ar:'تجاري'}, place:{en:'City, Country', ar:'المدينة، الدولة'}, hue:140 },
+    { slug:'project-four',  no:'04', title:{en:'Project Four',  ar:'المشروع الرابع'}, cat:{en:'Culture',     ar:'ثقافي'}, place:{en:'City, Country', ar:'المدينة، الدولة'}, hue:280 },
+  ];
+  const placeholder = (hue, label) => 'data:image/svg+xml,' + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+     <stop offset="0" stop-color="hsl(${hue} 45% 78%)"/><stop offset="1" stop-color="hsl(${hue} 30% 32%)"/></linearGradient></defs>
+     <rect width="1600" height="1000" fill="url(#g)"/><rect x="420" y="380" width="760" height="520" fill="hsl(${hue} 20% 88%)" opacity=".85"/>
+     <g fill="hsl(${hue} 25% 40%)">${Array.from({length:24},(_,i)=>`<rect x="${460+(i%8)*90}" y="${420+Math.floor(i/8)*150}" width="56" height="100"/>`).join('')}</g>
+     <text x="40" y="70" font-family="monospace" font-size="36" fill="#fff" opacity=".6">${label}</text></svg>`);
+
+  let lang = 'en', active = 0, timer = null, userPaused = false, hovering = false, focusInside = false;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Escape every CMS string before it reaches innerHTML (a framework template does this for you).
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const t = (r) => esc(r[lang]);
+  const panelsEl = document.getElementById('panels'), stripEl = document.getElementById('strip');
+  const pauseBtn = document.getElementById('pause');
+
+  function render() {
+    const view = lang === 'ar' ? 'عرض المشروع' : 'View project';
+    const arrow = '→';
+    panelsEl.innerHTML = projects.map((p, i) => `
+      <li class="${i === active ? 'active' : ''}">
+        <a class="panel" href="${lang === 'ar' ? '/ar' : ''}/projects/${encodeURIComponent(p.slug)}" data-i="${i}" aria-label="${t(p.title)}">
+          <img src="${placeholder(p.hue, p.no)}" alt="${t(p.title)}" width="1600" height="1000" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}>
+          <span class="label" aria-hidden="true"><span><em>${esc(p.no)}</em>&nbsp; ${t(p.title)}</span></span>
+          <span class="cap">
+            <p class="cap-meta"><em>${esc(p.no)}</em> · ${t(p.cat)} · ${t(p.place)}</p>
+            <h3>${t(p.title)}</h3>
+            <span class="cap-link">${view} <i>${arrow}</i></span>
+          </span>
+        </a>
+      </li>`).join('');
+    stripEl.innerHTML = projects.map((p) => `
+      <li><a href="${lang === 'ar' ? '/ar' : ''}/projects/${encodeURIComponent(p.slug)}">
+        <div class="ph"><img src="${placeholder(p.hue, p.no)}" alt="${t(p.title)}" width="1600" height="1200"></div>
+        <h3>${t(p.title)}</h3><p>${t(p.cat)} · ${t(p.place)}</p></a></li>`).join('');
+  }
+  function setActive(i) {
+    active = i;
+    panelsEl.querySelectorAll('li').forEach((li, j) => li.classList.toggle('active', j === i));
+  }
+  // Auto-advance runs only when nothing is holding it: user pause, hover, keyboard focus, hidden tab, reduced motion.
+  function sync() {
+    const run = !reduce && !userPaused && !hovering && !focusInside && document.visibilityState === 'visible';
+    if (run && !timer) timer = setInterval(() => setActive((active + 1) % projects.length), 4000);
+    if (!run && timer) { clearInterval(timer); timer = null; }
+  }
+  panelsEl.addEventListener('mouseover', (e) => { const a = e.target.closest('.panel'); if (a) setActive(+a.dataset.i); });
+  panelsEl.addEventListener('mouseenter', () => { hovering = true; sync(); });
+  panelsEl.addEventListener('mouseleave', () => { hovering = false; sync(); });
+  panelsEl.addEventListener('focusin', (e) => { focusInside = true; const a = e.target.closest('.panel'); if (a) setActive(+a.dataset.i); sync(); });
+  panelsEl.addEventListener('focusout', (e) => { if (!panelsEl.contains(e.relatedTarget)) { focusInside = false; sync(); } });
+  document.addEventListener('visibilitychange', sync);
+  pauseBtn.addEventListener('click', () => {
+    userPaused = !userPaused;
+    pauseBtn.setAttribute('aria-pressed', String(userPaused));
+    pauseBtn.textContent = userPaused ? '▶ Play' : '❚❚ Pause';
+    sync();
+  });
+  if (reduce) { pauseBtn.hidden = true; }
+  // Phone filmstrip position indicator (quiet swipe affordance, a deferred BRAND improvement).
+  stripEl.addEventListener('scroll', () => {
+    const w = stripEl.firstElementChild?.getBoundingClientRect().width + 16 || 1;
+    const i = Math.min(projects.length - 1, Math.round(Math.abs(stripEl.scrollLeft) / w));
+    document.getElementById('stripCount').textContent = `${String(i + 1).padStart(2, '0')} / ${String(projects.length).padStart(2, '0')}`;
+  }, { passive: true });
+  document.getElementById('dir').addEventListener('click', () => {
+    lang = lang === 'en' ? 'ar' : 'en';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.getElementById('dir').textContent = lang === 'ar' ? 'English / LTR' : 'عربي / RTL';
+    render();
+  });
+  document.getElementById('theme').addEventListener('click', (e) => {
+    const dark = document.documentElement.classList.toggle('dark');
+    e.target.textContent = dark ? 'Light' : 'Dark';
+  });
+  render(); sync();
+</script>
+</body>
+</html>
