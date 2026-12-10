@@ -64,13 +64,22 @@ function blank(): User {
 
           <div class="mt-6 space-y-5">
             <label class="block"><span class="lbl">Name</span>
-              <input [(ngModel)]="model().name" class="inp" /></label>
+              <input [(ngModel)]="model().name" name="member-name" autocomplete="off" class="inp" /></label>
 
+            <!-- These fields describe ANOTHER person's account. Without the
+                 autocomplete hints the browser fills in the signed-in admin's own
+                 saved email and password, so new or edited accounts silently got
+                 the admin's password. -->
             <label class="block"><span class="lbl">Email</span>
-              <input type="email" [(ngModel)]="model().email" class="inp" /></label>
+              <input type="email" [(ngModel)]="model().email" name="member-email" autocomplete="off" class="inp" /></label>
 
             <label class="block"><span class="lbl">Password{{ model().id ? ' (leave blank to keep)' : '' }}</span>
-              <input type="password" [(ngModel)]="model().password" class="inp" /></label>
+              <span class="mt-[.4rem] flex gap-2">
+                <input [type]="showPassword() ? 'text' : 'password'" [(ngModel)]="model().password"
+                       name="member-new-password" autocomplete="new-password" class="inp !mt-0" />
+                <button type="button" class="shrink-0 border border-hairline px-3 font-mono text-xs uppercase text-muted"
+                        (click)="showPassword.set(!showPassword())">{{ showPassword() ? 'Hide' : 'Show' }}</button>
+              </span></label>
 
             <label class="block"><span class="lbl">Role</span>
               <select [(ngModel)]="model().role" class="inp">
@@ -111,6 +120,7 @@ export class AdminUsers implements OnInit {
   protected readonly saving = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly model = signal<User>(blank());
+  protected readonly showPassword = signal(false);
 
   ngOnInit(): void { this.load(); }
 
@@ -122,8 +132,8 @@ export class AdminUsers implements OnInit {
     });
   }
 
-  protected openCreate(): void { this.model.set(blank()); this.error.set(null); this.editing.set(true); }
-  protected edit(u: User): void { this.model.set({ ...structuredClone(u), password: '' }); this.error.set(null); this.editing.set(true); }
+  protected openCreate(): void { this.model.set(blank()); this.showPassword.set(false); this.error.set(null); this.editing.set(true); }
+  protected edit(u: User): void { this.model.set({ ...structuredClone(u), password: '' }); this.showPassword.set(false); this.error.set(null); this.editing.set(true); }
   protected cancel(): void { this.editing.set(false); }
 
   protected save(): void {
